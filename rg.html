@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мир Роблокс</title>
+    <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Анимация появления */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Заголовок */
+        .header {
+            text-align: center;
+            padding: 60px 0;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            margin-top: 20px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        /* Карточки игр */
+        .games-section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+            cursor: pointer;
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .game-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .game-card:nth-child(2) .game-icon {
+            animation-delay: 0.2s;
+        }
+
+        .game-card:nth-child(3) .game-icon {
+            animation-delay: 0.4s;
+        }
+
+        .game-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .game-description {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Статистика */
+        .stats-section {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 60px 0;
+            margin: 60px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #4ecdc4;
+            animation: pulse 2s infinite;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* Кнопки */
+        .cta-section {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Плавающие элементы */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-block {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            animation: rotate 20s linear infinite;
+        }
+
+        .floating-block:nth-child(1) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            left: 10%;
+            animation-duration: 15s;
+        }
+
+        .floating-block:nth-child(2) {
+            width: 40px;
+            height: 40px;
+            top: 60%;
+            right: 15%;
+            animation-duration: 25s;
+            animation-direction: reverse;
+        }
+
+        .floating-block:nth-child(3) {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 20%;
+            animation-duration: 30s;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements">
+        <div class="floating-block"></div>
+        <div class="floating-block"></div>
+        <div class="floating-block"></div>
+    </div>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🎮 РОБЛОКС</h1>
+            <p class="subtitle">Создавай, играй, исследуй безграничные миры!</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="games-section">
+            <div class="container">
+                <h2 class="section-title">Популярные игры</h2>
+                <div class="games-grid">
+                    <div class="game-card" onclick="playGame('adopt-me')">
+                        <div class="game-icon">🐾</div>
+                        <h3 class="game-title">Adopt Me!</h3>
+                        <p class="game-description">Заботься о питомцах, строй дом мечты и заводи новых друзей в самой популярной игре Роблокс!</p>
+                    </div>
+                    
+                    <div class="game-card" onclick="playGame('brookhaven')">
+                        <div class="game-icon">🏠</div>
+                        <h3 class="game-title">Brookhaven RP</h3>
+                        <p class="game-description">Живи своей мечтой в уютном городке! Покупай дома, машины и создавай свою историю.</p>
+                    </div>
+                    
+                    <div class="game-card" onclick="playGame('tower-of-hell')">
+                        <div class="game-icon">🗼</div>
+                        <h3 class="game-title">Tower of Hell</h3>
+                        <p class="game-description">Испытай свои навыки паркура в бесконечной башне препятствий! Сможешь дойти до вершины?</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-section">
+            <div class="container">
+                <h2 class="section-title">Роблокс в цифрах</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-number" id="players">200М+</div>
+                        <div class="stat-label">Активных игроков</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="games">40М+</div>
+                        <div class="stat-label">Игр создано</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="developers">9М+</div>
+                        <div class="stat-label">Разработчиков</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="countries">180+</div>
+                        <div class="stat-label">Стран мира</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <h2 class="section-title">Присоединяйся к приключению!</h2>
+                <a href="#" class="cta-button" onclick="startPlaying()">🚀 Начать играть</a>
+                <a href="#" class="cta-button" onclick="createGame()">🛠️ Создать игру</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Анимация чисел в статистике
+        function animateNumbers() {
+            const numbers = document.querySelectorAll('.stat-number');
+            numbers.forEach(number => {
+                const target = number.textContent;
+                number.textContent = '0';
+                
+                setTimeout(() => {
+                    number.textContent = target;
+                }, Math.random() * 1000 + 500);
+            });
+        }
+
+        // Функции для кнопок
+        function playGame(gameName) {
+            const messages = {
+                'adopt-me': 'Загружаем Adopt Me! 🐾',
+                'brookhaven': 'Добро пожаловать в Brookhaven! 🏠',
+                'tower-of-hell': 'Приготовься к испытанию! 🗼'
+            };
+            
+            showNotification(messages[gameName] || 'Загружаем игру...');
+        }
+
+        function startPlaying() {
+            showNotification('Добро пожаловать в мир Роблокс! 🎮');
+        }
+
+        function createGame() {
+            showNotification('Открываем Roblox Studio... 🛠️');
+        }
+
+        // Система уведомлений
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(45deg, #4ecdc4, #44a08d);
+                color: white;
+                padding: 20px;
+                border-radius: 10px;
+                font-weight: bold;
+                z-index: 1000;
+                animation: fadeInUp 0.5s ease-out;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'fadeInUp 0.5s ease-out reverse';
+                setTimeout(() => notification.remove(), 500);
+            }, 3000);
+        }
+
+        // Анимация при прокрутке
+        function handleScroll() {
+            const elements = document.querySelectorAll('.game-card, .stat-item');
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.style.animation = 'fadeInUp 0.8s ease-out';
+                }
+            });
+        }
+
+        // Инициализация
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', () => {
+            setTimeout(animateNumbers, 1000);
+            handleScroll();
+        });
+
+        // Добавляем интерактивность к карточкам
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9915874912c14637',t:'MTc2MDkzMTk5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
